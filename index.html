@@ -10,28 +10,101 @@
     body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    background: #f8f4ec;
-    color: #333;
+    background: #fff;
+    color: #111;
     }
 
-    header {
-        background: linear-gradient(rgba(44, 62, 80, 0.75),
-                                    rgba(44, 62, 80, 0.75)),
-                    url('https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=1600&q=80');
-        background-size: cover;
-        background-position: center;
+    .banner {
+        background: #111;
         color: white;
         text-align: center;
-        padding: 100px 20px;
+    }
+
+    .banner img {
+        width: 100%;
+        height: auto;
+        max-height: 65vh;
+        object-fit: contain;
+        display: block;
+    }
+
+    .banner .quotes {
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+        padding: 20px;
+    }
+
+    .motto {
+        margin: 0;
+        line-height: 1.45;
+        text-wrap: balance;
     }
 
     header h1 {
-        color: #f4d03f;
-        font-size: 3rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(8px, 1.4vw, 22px);
+        padding: 0 12px;
+        color: #fff;
+        background: #B40404;
+        font-size: clamp(1.125rem, 2.65vw, 2.125rem);
+        line-height: 1.35;
+        text-wrap: balance;
+    }
+
+    header h1 .title {
+        padding: 12px 0;
+    }
+
+    header h1 .title span {
+        color: #000;
+        font-weight: 600;
+    }
+
+    .portrait {
+        width: clamp(55px, 6.9vw, 81px);
+        flex: none;
+        height: auto;
+        filter: brightness(1.12) saturate(1.45) contrast(1.06);
+        mask-image: radial-gradient(ellipse closest-side, #000 68%, rgba(0, 0, 0, 0.85) 76%, transparent 100%);
+    }
+
+    @media (max-width: 760px) {
+        header h1 .title span {
+            display: block;
+        }
+        header h1 .title .separator {
+            display: none;
+        }
     }
     
     nav {
-        background: #2c3e50;
+        background: #B40404;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 14px clamp(8px, 2vw, 24px);
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+        background: black;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    nav a:focus-visible {
+        outline: 2px solid white;
+        outline-offset: -4px;
     }
 
     .card {
@@ -44,28 +117,30 @@
     }
 
     .card h2 {
-        color: #8b6b2e;
+        color: #B40404;
     }
     
     .btn {
-        background: #8b6b2e;
+        background: #B40404;
         color: white;
     }
 
     .btn:hover {
-        background: #a67c35;
+        background: #000;
     }
     
     footer {
-        background: #2c3e50;
+        background: #000;
+        border-top: 4px solid #B40404;
+        padding: 12px 20px;
         color: white;
     }
 
     body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    background: #f8f4ec;
-    color: #333;
+    background: #fff;
+    color: #111;
     text-align: center;
     }
 
@@ -85,23 +160,26 @@
 <body>
 
   <header id="inicio">
-    <h1>Adoración Nocturna Mexicana</h1>
-    <h2>Sección San Chárbel Makhlouf</h2>
+    <h1>
+      <span class="title">Adoración Nocturna Mexicana <span class="separator">|</span> <span>Sección San Chárbel Makhlouf</span></span>
+      <img class="portrait" src="SanCharbel.jpg" alt="" width="419" height="595">
+    </h1>
 
-    <p class="motto">"Velad y orad" (Mateo 26, 41)</p>
+    <div class="banner">
+      <img src="Banner2.png" width="1598" height="754" alt="Interior de la parroquia con el crucifijo sobre el altar">
+      <div class="quotes">
+    <p class="motto">«Estén atentos y oren para no caer en la tentación. El espíritu está dispuesto, pero la carne es débil» (Mateo 26, 41)</p>
 
-    <p>
-      Nos reunimos en oración, reparación y adoración a Nuestro Señor
-      Jesucristo presente en la Sagrada Eucaristía.
-    </p>
+    <p class="motto">«Pero llega la hora, ya ha llegado, en que los que dan culto auténtico adorarán al Padre en espíritu y en verdad. Porque esos son los adoradores que busca el Padre» (Juan 4, 23)</p>
 
+      </div>
+    </div>
   </header>
 
   
 
   <main class="container">
     <nav>
-      <a href="#inicio">Inicio</a>
       <a href="#quienes-somos">¿Quiénes somos?</a>
       <a href="#vigilias">Vigilias</a>
       <a href="#informacion">Información</a>
@@ -126,14 +204,16 @@
     <section id="vigilias" class="card">
       <h2>Nuestras Vigilias</h2>
       <p>
-        Celebramos nuestra Vigilia de Adoración los
+        Celebramos nuestra vigilia de Adoración los
         <strong>segundos sábados de cada mes</strong>,
-        comenzando a las <strong>7:00 p.m.</strong>.
+        comenzando a las <strong>7:00 p. m. con la Santa Misa.</strong>
+        Al terminar, tendremos la <strong>junta de turno a las 8:00 p. m.</strong>
+        para seguir con la <strong>adoración.</strong><br>
+        Los adoradores honorarios se retiran a sus casas y los adoradores activos se quedan a adorar toda la noche.
       </p>
 
       <p>
-        Durante la noche acompañamos al Señor con momentos de oración,
-        meditación, cantos, rezo del Santo Rosario y adoración eucarística.
+        Durante la noche acompañamos al Señor con Adoración Eucarística siguiendo el Ritual oficial, coloquios (oración personal) y rezo del Santo Rosario.
       </p>
     </section>
 
@@ -143,6 +223,11 @@
         Si deseas formar parte de la Adoración Nocturna o conocer más sobre
         nuestra Sección San Chárbel Makhlouf, puedes solicitar informes en la
         Notaría Parroquial o asistir directamente a una de nuestras vigilias.
+      </p>
+
+      <p>
+        Igualmente puedes asistir a <strong>adorar a Jesús Sacramentado</strong> en la parroquia todos los <strong>jueves eucarísticos durante el día</strong>
+        o a Nuestro Señor en el Sagrario <strong>todos los días desde las 6:30 p. m.</strong>
       </p>
 
       <p>
