@@ -20,12 +20,33 @@
         text-align: center;
     }
 
-    .banner img {
+    .video-container {
+        position: relative;
+        width: min(100%, calc(65vh * 1598 / 754));
+        margin-inline: auto;
+    }
+
+    .banner video {
         width: 100%;
         height: auto;
         max-height: 65vh;
         object-fit: contain;
         display: block;
+    }
+
+    .banner button {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+        background: #111;
+        color: white;
+        font: inherit;
+        cursor: pointer;
     }
 
     .banner .quotes {
@@ -162,11 +183,47 @@
   <header id="inicio">
     <h1>
       <span class="title">Adoración Nocturna Mexicana <span class="separator">|</span> <span>Sección San Chárbel Makhlouf</span></span>
-      <img class="portrait" src="SanCharbel.jpg" alt="" width="419" height="595">
+      <img class="portrait" src="images/SanCharbel.jpg" alt="" width="419" height="595">
     </h1>
 
     <div class="banner">
-      <img src="Banner2.png" width="1598" height="754" alt="Interior de la parroquia con el crucifijo sobre el altar">
+      <div class="video-container">
+      <video id="adoracion" src="videos/banner-adoracion.mp4" poster="images/banner.png"
+             width="1598" height="754" muted loop playsinline
+             aria-label="Jesús en la cruz y el Santísimo sobre el altar, entre San Chárbel y la Virgen de Guadalupe"></video>
+      <button type="button" aria-controls="adoracion" aria-label="Reproducir video" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6 3L21 12L6 21Z"/>
+        </svg>
+      </button>
+      </div>
+      <script>
+        const video = document.getElementById('adoracion');
+        const boton = video.nextElementSibling;
+        const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function actualizarBoton() {
+          boton.setAttribute('aria-label', video.paused ? 'Reproducir video' : 'Pausar video');
+          boton.querySelector('path').setAttribute('d', video.paused
+            ? 'M6 3L21 12L6 21Z'
+            : 'M5 4H10V20H5Z M14 4H19V20H14Z');
+        }
+        function reproducir() {
+          video.muted = true;
+          video.play().catch(actualizarBoton);
+        }
+        video.addEventListener('play', actualizarBoton);
+        video.addEventListener('pause', actualizarBoton);
+        video.addEventListener('error', () => { boton.hidden = true; });
+        boton.hidden = Boolean(video.error);
+        boton.addEventListener('click', () => {
+          if (video.paused) reproducir();
+          else video.pause();
+        });
+        movimientoReducido.addEventListener('change', () => {
+          if (movimientoReducido.matches) video.pause();
+        });
+        if (!movimientoReducido.matches) reproducir();
+      </script>
       <div class="quotes">
     <p class="motto">«Estén atentos y oren para no caer en la tentación. El espíritu está dispuesto, pero la carne es débil» (Mateo 26, 41)</p>
 
