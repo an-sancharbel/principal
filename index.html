@@ -85,6 +85,11 @@
         font-weight: 600;
     }
 
+    header h1 .title .seccion {
+        display: inline-block;
+        vertical-align: top;
+    }
+
     .portrait {
         width: clamp(55px, 6.9vw, 81px);
         flex: none;
@@ -94,7 +99,7 @@
     }
 
     @media (max-width: 760px) {
-        header h1 .title span {
+        header h1 .title .seccion {
             display: block;
         }
         header h1 .title .separator {
@@ -200,8 +205,11 @@
 
   <header id="inicio">
     <h1>
-      <span class="title">Adoración Nocturna Mexicana <span class="separator">|</span> <span>Sección San Chárbel Makhlouf</span></span>
+      <span class="title">Adoración Nocturna Mexicana <span class="separator">|</span>
+        <span class="seccion">Sección San Chárbel Makhlouf</span>
+      </span>
       <img class="portrait" src="images/SanCharbel.jpg" alt="" width="419" height="595">
+      
     </h1>
 
     <div class="banner">
@@ -276,7 +284,7 @@
       </p>
 
       <p>
-        Nuestras vigilias se llevan a cabo en la  <strong>cuasiparroquia San Chárbel Makhlouf en Villa Fontana, Tlaquepaque, Jalisco.</strong>
+        Nuestras vigilias se llevan a cabo en la <strong>cuasiparroquia San Chárbel Makhlouf en Villa Fontana, Tlaquepaque, Jalisco.</strong>
       </p>
 
     </section>
